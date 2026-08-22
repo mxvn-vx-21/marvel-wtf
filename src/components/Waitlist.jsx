@@ -17,34 +17,31 @@ const Waitlist = forwardRef(function Waitlist(_, ref) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    if (!validate(email)) {
-      setError('ENTER A VALID EMAIL ADDRESS.');
-      return;
-    }
-    setError('');
-    setStatus('loading');
-
-    try {
-      if (WAITLIST_ENDPOINT) {
-        const res = await fetch(WAITLIST_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        if (!res.ok) throw new Error('Server error');
-      } else {
-        // No backend connected — simulate success for frontend demo
-        await new Promise(r => setTimeout(r, 900));
-      }
-      setStatus('success');
-    } catch {
-      setStatus('error');
-      setError('CONNECTION FAILED. TRY AGAIN.');
-    }
+ async function handleSubmit(e) {
+  e.preventDefault();
+  if (!validate(email)) {
+    setError('ENTER A VALID EMAIL ADDRESS.');
+    return;
   }
+  setError('');
+  setStatus('loading');
 
+  try {
+    const formData = new FormData();
+    formData.append('email', email);
+
+    const res = await fetch(WAITLIST_ENDPOINT, {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!res.ok) throw new Error('Server error');
+    setStatus('success');
+  } catch {
+    setStatus('error');
+    setError('CONNECTION FAILED. TRY AGAIN.');
+  }
+}
   return (
     <section
       className="waitlist-section"
