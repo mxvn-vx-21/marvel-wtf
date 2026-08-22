@@ -1,0 +1,101 @@
+.comic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-radial-1 {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(204,0,0,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(139,0,0,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(200,168,75,0.03) 0%, transparent 60%);
+}
+
+.bg-radial-2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(204,0,0,0.05) 0%, transparent 70%);
+  animation: pulseglow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseglow {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(204,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204,0,0,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+}
+
+.bg-halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(204,0,0,0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image:
+    radial-gradient(ellipse 40% 60% at 15% 80%, black 0%, transparent 60%),
+    radial-gradient(ellipse 35% 40% at 85% 20%, black 0%, transparent 60%);
+  animation: halftone-drift 20s linear infinite;
+}
+
+@keyframes halftone-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 56px 56px; }
+}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+.bg-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.bg-energy-lines { position: absolute; inset: 0; overflow: hidden; }
+
+.e-line {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(204,0,0,0.6), rgba(139,0,0,0.4), transparent);
+  animation: line-pulse 6s ease-in-out infinite;
+  border-radius: 1px;
+}
+
+.e-line-1 { left: 20%; top: 0; height: 40%; animation-delay: 0s; opacity: 0.3; }
+.e-line-2 { left: 75%; top: 10%; height: 60%; animation-delay: 2.5s; opacity: 0.2; background: linear-gradient(to bottom, transparent, rgba(200,168,75,0.4), transparent); }
+.e-line-3 { left: 50%; top: 5%; height: 30%; animation-delay: 4s; opacity: 0.25; }
+
+@keyframes line-pulse {
+  0%, 100% { opacity: 0; transform: scaleY(0.8) translateY(-10px); }
+  40%, 60%  { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+.panel-corner {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  opacity: 0.3;
+}
+
+.panel-corner--tl {
+  top: 52px; left: 20px;
+  border-top: 1px solid rgba(204,0,0,0.5);
+  border-left: 1px solid rgba(204,0,0,0.5);
+}
+.panel-corner--tr {
+  top: 52px; right: 20px;
+  border-top: 1px solid rgba(204,0,0,0.5);
+  border-right: 1px solid rgba(204,0,0,0.5);
+}

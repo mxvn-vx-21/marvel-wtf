@@ -1,0 +1,64 @@
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button, input, [role="button"] { cursor: none; }
+}
+
+/* Dot — snaps directly to mouse */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2222;
+  box-shadow: 0 0 10px #cc0000, 0 0 20px rgba(204,0,0,0.4);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  /* NO transition — direct position via JS */
+  will-change: left, top;
+}
+
+/* Ring — lags slightly behind via JS lerp */
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(204, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Hover states */
+.cursor-dot--hover {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 24px rgba(204,0,0,0.8);
+}
+
+.cursor-ring--hover {
+  width: 44px;
+  height: 44px;
+  border-color: rgba(255, 34, 34, 0.9);
+  box-shadow: 0 0 16px rgba(204,0,0,0.3);
+}
+
+/* Click pulse */
+.cursor-dot--click {
+  transform: translate(-50%, -50%) scale(2.5);
+  opacity: 0.4;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+}

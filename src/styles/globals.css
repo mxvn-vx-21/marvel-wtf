@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════
+   MARVEL.WTF — Global Styles (RED THEME)
+   ═══════════════════════════════════════ */
+
+:root {
+  --c-void:      #0a0000;
+  --c-deep:      #0f0000;
+  --c-panel:     #150000;
+  --c-border:    #2a0808;
+  --c-border2:   #3d1010;
+  --c-parchment: #f0e8e8;
+  --c-muted:     #9a7070;
+  --c-dim:       #5c2a2a;
+
+  /* Primary accent — Marvel red */
+  --c-red:       #cc0000;
+  --c-red2:      #ff2222;
+  --c-red3:      #ff5555;
+  --c-crimson:   #8b0000;
+
+  /* Secondary */
+  --c-gold:      #c8a84b;
+  --c-gold2:     #f0cc6a;
+
+  /* Kept for glow variety */
+  --c-electric:  #cc0000;
+  --c-electric2: #ff4444;
+  --c-danger:    #ff0000;
+  --c-purple:    #8b1a1a;
+  --c-purple2:   #cc2222;
+
+  --f-display: 'Bebas Neue', 'Impact', sans-serif;
+  --f-mono:    'Space Mono', 'Courier New', monospace;
+  --f-body:    'Inter', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--c-void);
+  color: var(--c-parchment);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.scroll-locked { overflow: hidden; }
+
+::selection { background: var(--c-red); color: #fff; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--c-void); }
+::-webkit-scrollbar-thumb { background: var(--c-crimson); border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* Glass utility */
+.glass {
+  background: rgba(20, 0, 0, 0.45);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(204, 0, 0, 0.18);
+}
