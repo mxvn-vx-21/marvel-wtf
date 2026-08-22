@@ -4,7 +4,7 @@ import './Waitlist.css';
 // ═══════════════════════════════════════
 // CONFIG — replace with your API endpoint
 // ═══════════════════════════════════════
-const WAITLIST_ENDPOINT = https://app.loops.so/api/newsletter-form/cmt46lxqh16370jxm1c3ot4d2; // e.g. "https://api.marvel.wtf/waitlist"
+const WAITLIST_ENDPOINT = "https://app.loops.so/api/newsletter-form/cmt46lxqh16370jxm1c3ot4d2"; // e.g. "https://api.marvel.wtf/waitlist"
 // ═══════════════════════════════════════
 
 const Waitlist = forwardRef(function Waitlist(_, ref) {
