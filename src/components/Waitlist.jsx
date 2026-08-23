@@ -31,11 +31,13 @@ const Waitlist = forwardRef(function Waitlist(_, ref) {
         body: `email=${encodeURIComponent(email)}`,
       });
 
-      const text = await res.text();
-      if (text.includes('success=true')) {
+      const data = await res.json();
+
+      if (data.success) {
         setStatus('success');
       } else {
-        throw new Error();
+        setStatus('error');
+        setError(data.message || 'CONNECTION FAILED. TRY AGAIN.');
       }
     } catch {
       setStatus('error');
