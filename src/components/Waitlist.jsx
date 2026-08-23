@@ -1,15 +1,11 @@
 import { useState, useRef, forwardRef } from 'react';
 import './Waitlist.css';
 
-// ═══════════════════════════════════════
-// CONFIG — replace with your API endpoint
-// ═══════════════════════════════════════
-const WAITLIST_ENDPOINT = "https://app.loops.so/api/newsletter-form/cmt46lxqh16370jxm1c3ot4d2"; // e.g. "https://api.marvel.wtf/waitlist"
-// ═══════════════════════════════════════
+const WAITLIST_ENDPOINT = "https://app.loops.so/api/newsletter-form/cmt46lxqh16370jxm1c3ot4d2";
 
 const Waitlist = forwardRef(function Waitlist(_, ref) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const inputRef = useRef(null);
 
@@ -17,31 +13,36 @@ const Waitlist = forwardRef(function Waitlist(_, ref) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
   }
 
- async function handleSubmit(e) {
-  e.preventDefault();
-  if (!validate(email)) {
-    setError('ENTER A VALID EMAIL ADDRESS.');
-    return;
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!validate(email)) {
+      setError('ENTER A VALID EMAIL ADDRESS.');
+      return;
+    }
+    setError('');
+    setStatus('loading');
+
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `email=${encodeURIComponent(email)}`,
+      });
+
+      const text = await res.text();
+      if (text.includes('success=true')) {
+        setStatus('success');
+      } else {
+        throw new Error();
+      }
+    } catch {
+      setStatus('error');
+      setError('CONNECTION FAILED. TRY AGAIN.');
+    }
   }
-  setError('');
-  setStatus('loading');
 
-  try {
-    const formData = new FormData();
-    formData.append('email', email);
-
-    const res = await fetch(WAITLIST_ENDPOINT, {
-      method: 'POST',
-      body: formData,
-    });
-
-    if (!res.ok) throw new Error('Server error');
-    setStatus('success');
-  } catch {
-    setStatus('error');
-    setError('CONNECTION FAILED. TRY AGAIN.');
-  }
-}
   return (
     <section
       className="waitlist-section"
@@ -51,7 +52,6 @@ const Waitlist = forwardRef(function Waitlist(_, ref) {
     >
       <div className="waitlist-inner">
 
-        {/* Deco elements */}
         <div className="wl-corner wl-corner--tl" aria-hidden="true"/>
         <div className="wl-corner wl-corner--tr" aria-hidden="true"/>
         <div className="wl-corner wl-corner--bl" aria-hidden="true"/>
@@ -128,7 +128,6 @@ const Waitlist = forwardRef(function Waitlist(_, ref) {
         )}
       </div>
 
-      {/* Side metadata */}
       <div className="wl-side-meta" aria-hidden="true">
         <span className="wl-meta-text">WAITLIST OPEN</span>
         <span className="wl-meta-dot" />
